@@ -74,7 +74,7 @@ const steps = [
   }
 ];
 
-// ===== ДАННЫЕ ПРИМЕРОВ (Исправлен 7-й пример) =====
+// ===== ДАННЫЕ ПРИМЕРОВ =====
 const examples = [
   {
     title: "Пример 1. Уравнение с умножением",
@@ -158,7 +158,7 @@ const examples = [
   }
 ];
 
-// ===== ДАННЫЕ ТРЕНАЖЁРА (ИСПРАВЛЕНО) =====
+// ===== ДАННЫЕ ТРЕНАЖЁРА =====
 const trainerTasks = [
   { 
     equation: "x - 485 = 485", 
@@ -169,8 +169,8 @@ const trainerTasks = [
     `
   },
   { 
-    equation: "x · 3 = 216", // ИСПРАВЛЕНО (было 218)
-    answer: 72,              // ИСПРАВЛЕНО
+    equation: "x · 3 = 216", 
+    answer: 72, 
     solution: `
       <div class="step"><span class="comp comp-1">x</span> · <span class="comp comp-2">3</span> = <span class="comp comp-3">216</span></div>
       <div class="step">x = 216 : 3 = <b>72</b></div>
@@ -251,9 +251,39 @@ const trainerTasks = [
   }
 ];
 
-// ===== ЛОГИКА =====
+// ===== ЛОГИКА И СОХРАНЕНИЕ =====
 let currentStep = 0;
 let currentTrainer = 0;
+let currentView = 'steps'; // 'steps', 'examples', 'trainer', 'final'
+let solvedTrainerTasks = []; // Массив решённых заданий (индексы)
+
+// Функция сохранения прогресса
+function saveProgress() {
+  const progress = {
+    view: currentView,
+    step: currentStep,
+    trainer: currentTrainer,
+    solved: solvedTrainerTasks
+  };
+  localStorage.setItem('fixik_quest_progress', JSON.stringify(progress));
+}
+
+// Функция загрузки прогресса
+function loadProgress() {
+  const saved = localStorage.getItem('fixik_quest_progress');
+  if (!saved) return false;
+  
+  try {
+    const progress = JSON.parse(saved);
+    currentView = progress.view || 'steps';
+    currentStep = progress.step || 0;
+    currentTrainer = progress.trainer || 0;
+    solvedTrainerTasks = progress.solved || [];
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 function initMap() {
   for (let i = 1; i <= steps.length; i++) {
@@ -281,6 +311,15 @@ function updateMap(activeIdx) {
 }
 
 function renderStep(index) {
+  currentView = 'steps';
+  currentStep = index;
+  saveProgress();
+  
+  document.querySelector('.quest-map').style.display = 'flex';
+  document.getElementById('examplesSection').style.display = 'none';
+  document.getElementById('trainerSection').style.display = 'none';
+  document.getElementById('finalScreen').style.display = 'none';
+
   const container = document.getElementById('stationContainer');
   const st = steps[index];
   let html = `
@@ -302,8 +341,7 @@ function renderStep(index) {
 
 function nextStep() {
   if (currentStep < steps.length - 1) {
-    currentStep++;
-    renderStep(currentStep);
+    renderStep(currentStep + 1);
   } else {
     showExamples();
   }
@@ -311,18 +349,22 @@ function nextStep() {
 
 function prevStep() {
   if (currentStep > 0) {
-    currentStep--;
-    renderStep(currentStep);
+    renderStep(currentStep - 1);
   }
 }
 
 function showExamples() {
+  currentView = 'examples';
+  saveProgress();
+  
   document.getElementById('stationContainer').innerHTML = '';
   document.querySelector('.quest-map').style.display = 'none';
+  document.getElementById('trainerSection').style.display = 'none';
+  document.getElementById('finalScreen').style.display = 'none';
+  
   const exSection = document.getElementById('examplesSection');
   exSection.style.display = 'block';
 
-  // Кнопка возврата к алгоритму
   let html = `
     <button class="back-to-steps-btn" onclick="backToSteps()">
       ← Вернуться к алгоритму
@@ -346,29 +388,30 @@ function showExamples() {
 }
 
 function backToSteps() {
-  document.getElementById('examplesSection').style.display = 'none';
-  document.querySelector('.quest-map').style.display = 'flex';
-  currentStep = steps.length - 1;
-  renderStep(currentStep);
+  renderStep(steps.length - 1);
 }
 
 function showTrainer() {
-  document.getElementById('examplesSection').style.display = 'none';
-  const trSection = document.getElementById('trainerSection');
-  trSection.style.display = 'block';
+  currentView = 'trainer';
   currentTrainer = 0;
+  saveProgress();
+  
+  document.getElementById('examplesSection').style.display = 'none';
+  document.getElementById('trainerSection').style.display = 'block';
+  document.getElementById('finalScreen').style.display = 'none';
+  
   renderTrainerTask();
-  trSection.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('trainerSection').scrollIntoView({ behavior: 'smooth' });
 }
 
 function backToExamples() {
-  document.getElementById('trainerSection').style.display = 'none';
   showExamples();
 }
 
 function renderTrainerTask() {
   const trSection = document.getElementById('trainerSection');
   const task = trainerTasks[currentTrainer];
+  const isSolved = solvedTrainerTasks.includes(currentTrainer);
 
   let html = `
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
@@ -380,14 +423,33 @@ function renderTrainerTask() {
     <div class="trainer-progress">Задание ${currentTrainer + 1} из ${trainerTasks.length}</div>
     <div class="trainer-question">${task.equation}</div>
     <div class="trainer-form">
-      <input type="number" id="trainerInput" class="trainer-input" placeholder="x = ?" onkeypress="if(event.key==='Enter') checkAnswer()">
-      <button class="trainer-btn" onclick="checkAnswer()">Проверить</button>
+      <input type="number" id="trainerInput" class="trainer-input" placeholder="x = ?" 
+             onkeypress="if(event.key==='Enter') checkAnswer()"
+             ${isSolved ? 'disabled value="' + task.answer + '"' : ''}>
+      <button class="trainer-btn" onclick="checkAnswer()" ${isSolved ? 'style="display:none;"' : ''}>Проверить</button>
     </div>
-    <div class="trainer-feedback" id="trainerFeedback"></div>
-    <div class="trainer-solution" id="trainerSolution"></div>
+    <div class="trainer-feedback" id="trainerFeedback">
+      ${isSolved ? '<span class="feedback-correct">✅ Уже решено!</span>' : ''}
+    </div>
+    <div class="trainer-solution ${isSolved ? 'show' : ''}" id="trainerSolution">
+      ${isSolved ? task.solution : ''}
+    </div>
   `;
   trSection.innerHTML = html;
-  document.getElementById('trainerInput').focus();
+  
+  if (!isSolved) {
+    document.getElementById('trainerInput').focus();
+  } else {
+    // Если решено, показываем кнопку "Следующее"
+    let nextBtnHtml = '';
+    if (currentTrainer < trainerTasks.length - 1) {
+      nextBtnHtml = `<div style="text-align:center; margin-top:20px;">
+        <button class="btn-nav btn-next" onclick="nextTrainerTask()">Следующее задание →</button>
+      </div>`;
+    }
+    const solContainer = document.getElementById('trainerSolution');
+    solContainer.insertAdjacentHTML('afterend', nextBtnHtml);
+  }
 }
 
 function checkAnswer() {
@@ -405,11 +467,18 @@ function checkAnswer() {
   }
 
   if (userAnswer === task.answer) {
+    // Сохраняем решённое задание
+    if (!solvedTrainerTasks.includes(currentTrainer)) {
+      solvedTrainerTasks.push(currentTrainer);
+      saveProgress();
+    }
+
     feedback.innerHTML = "✅ Верно! Молодец!";
     feedback.className = "trainer-feedback feedback-correct";
     solution.innerHTML = task.solution;
     solution.classList.add('show');
     input.disabled = true;
+    document.querySelector('.trainer-btn').style.display = 'none';
 
     let nextBtnHtml = '';
     if (currentTrainer < trainerTasks.length - 1) {
@@ -418,18 +487,7 @@ function checkAnswer() {
       </div>`;
     } else {
       setTimeout(() => {
-        document.getElementById('trainerSection').style.display = 'none';
-        document.querySelector('.quest-map').style.display = 'flex';
-        for (let i = 1; i <= steps.length; i++) {
-          const st = document.getElementById(`st-${i}`);
-          st.classList.remove('active');
-          st.classList.add('done');
-          if (st.nextElementSibling && st.nextElementSibling.classList.contains('line')) {
-            st.nextElementSibling.classList.add('done');
-          }
-        }
-        document.getElementById('finalScreen').style.display = 'block';
-        document.getElementById('finalScreen').scrollIntoView({ behavior: 'smooth' });
+        showFinalScreen();
       }, 1000);
     }
     const solContainer = document.getElementById('trainerSolution');
@@ -445,11 +503,59 @@ function checkAnswer() {
 
 function nextTrainerTask() {
   currentTrainer++;
+  saveProgress();
   renderTrainerTask();
 }
 
+function showFinalScreen() {
+  currentView = 'final';
+  saveProgress();
+  
+  document.getElementById('trainerSection').style.display = 'none';
+  document.querySelector('.quest-map').style.display = 'flex';
+  
+  for (let i = 1; i <= steps.length; i++) {
+    const st = document.getElementById(`st-${i}`);
+    st.classList.remove('active');
+    st.classList.add('done');
+    if (st.nextElementSibling && st.nextElementSibling.classList.contains('line')) {
+      st.nextElementSibling.classList.add('done');
+    }
+  }
+  
+  document.getElementById('finalScreen').style.display = 'block';
+  document.getElementById('finalScreen').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Восстановление состояния при загрузке
+function restoreState() {
+  const hasSaved = loadProgress();
+  if (!hasSaved) {
+    // Если нет сохранения — начинаем с начала
+    renderStep(0);
+    initMap();
+    return;
+  }
+
+  // Восстанавливаем в зависимости от того, где были
+  if (currentView === 'steps') {
+    renderStep(currentStep);
+  } else if (currentView === 'examples') {
+    // Инициализируем карту (она скрыта, но на случай если понадобится)
+    initMap();
+    showExamples();
+  } else if (currentView === 'trainer') {
+    initMap();
+    document.getElementById('examplesSection').style.display = 'none';
+    document.getElementById('trainerSection').style.display = 'block';
+    renderTrainerTask();
+    document.getElementById('trainerSection').scrollIntoView({ behavior: 'smooth' });
+  } else if (currentView === 'final') {
+    showFinalScreen();
+  }
+}
+
+// Запуск
 document.addEventListener('DOMContentLoaded', () => {
-  currentStep = 0;
-  renderStep(0);
-  initMap();
+  restoreState();
 });
