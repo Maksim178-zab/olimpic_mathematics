@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задачи | Математика 5 класс</title>
+<link rel="stylesheet" href="css/main.css"> <!-- Базовые стили (шрифты, цвета) -->
+<link rel="stylesheet" href="css/tasks.css"> <!-- Стили для задач -->
+</head>
+<body class="bg-light"> <!-- Класс для смены фона на светлый -->
+
+  <!-- Верхняя панель -->
+  <div class="top-bar">
+    <a href="index.html" class="back-link">
+      <span>←</span> На главную
+    </a>
+  </div>
+
+  <!-- Основной контент -->
+  <div class="container">
+    <div class="nav-tasks" id="navTasks"></div>
+    <div id="tasks-wrapper"></div>
+  </div>
+
+  <!-- Плавающая карточка -->
+  <div class="floating-card" id="floatingCard">
+    <div id="floatingContent"></div>
+    <div class="floating-controls">
+      <button class="btn-dismiss" onclick="closeFloating()">Скрыть</button>
+      <button class="btn-next" onclick="nextFromFloating()">Далее →</button>
+    </div>
+  </div>
+
+  <script src="js/tasks.js"></script>
+</body>
+</html>

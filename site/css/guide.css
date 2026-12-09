@@ -1,0 +1,640 @@
+/* --- ФОН (Имитация затемненной комнаты/Дим Димыча) --- */
+.quest-body {
+    /* В реальном проекте здесь будет background-image: url('../img/dim-dimych.jpg'); */
+    background-color: #1a202c;
+    background-image: radial-gradient(circle at 10% 20%, rgba(49, 130, 206, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(128, 90, 213, 0.15) 0%, transparent 40%),
+    linear-gradient(135deg, #171923 0%, #1a202c 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.guide-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- ЗАГОЛОВОК --- */
+.quest-header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s;
+}
+
+.quest-header h1 {
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.x-letter {
+    color: #f6e05e; /* Яркий желтый */
+    font-size: 42px;
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(246, 224, 94, 0.6);
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.quest-header p {
+    color: #a0aec0;
+    font-size: 18px;
+}
+
+/* --- КАРТА СТАНЦИЙ --- */
+.quest-map {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.station {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2d3748;
+    color: #718096;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.4s;
+    border: 2px solid transparent;
+}
+
+.station.active {
+    background: #f6e05e;
+    color: #1a202c;
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(246, 224, 94, 0.8);
+    border-color: #fff;
+}
+
+.station.done {
+    background: #38a169;
+    color: white;
+    box-shadow: 0 0 15px rgba(56, 161, 105, 0.5);
+}
+
+.line {
+    width: 30px;
+    height: 3px;
+    background: #2d3748;
+    transition: 0.4s;
+}
+
+.line.done {
+    background: #38a169;
+    box-shadow: 0 0 10px rgba(56, 161, 105, 0.8);
+}
+
+/* --- КАРТОЧКА СТАНЦИИ --- */
+.station-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid #3182ce; /* Яркая синяя рамка */
+    position: relative;
+    overflow: hidden;
+}
+
+.station-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #3182ce, #805ad5, #f6e05e);
+}
+
+.station-card h2 {
+    color: #1a202c;
+    margin-top: 0;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.station-card .icon-badge {
+    background: #ebf8ff;
+    color: #2b6cb0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 1px solid #bee3f8;
+}
+
+.station-card p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2d3748;
+}
+
+/* Блоки внутри карточки */
+.highlight-box {
+    background: #fffaf0;
+    border-left: 5px solid #dd6b20;
+    padding: 15px 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 20px 0;
+    font-size: 16px;
+    color: #2d3748;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.equation-demo {
+    font-family: 'Courier New', monospace;
+    font-size: 24px;
+    text-align: center;
+    background: #f7fafc;
+    padding: 25px;
+    border-radius: 16px;
+    border: 3px dashed #3182ce;
+    margin: 25px 0;
+    font-weight: bold;
+    color: #1a202c;
+    box-shadow: inset 0 0 20px rgba(49, 130, 206, 0.1);
+}
+
+/* Кнопки навигации */
+.station-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.btn-nav {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-prev {
+    background: #edf2f7;
+    color: #4a5568;
+}
+
+.btn-prev:hover {
+    background: #e2e8f0;
+    transform: translateX(-3px);
+}
+
+.btn-prev:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-next {
+    background: linear-gradient(135deg, #3182ce, #2b6cb0);
+    color: white;
+    box-shadow: 0 6px 15px rgba(49, 130, 206, 0.4);
+}
+
+.btn-next:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(49, 130, 206, 0.6);
+}
+
+/* --- СЕКЦИЯ ПРИМЕРОВ --- */
+.examples-section {
+    margin-top: 40px;
+    animation: fadeIn 0.6s;
+}
+
+.examples-section h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    font-size: 28px;
+}
+
+.example-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-left: 6px solid #38a169;
+    transition: transform 0.3s;
+}
+
+.example-card:hover {
+    transform: translateY(-5px);
+}
+
+.example-title {
+    font-weight: 800;
+    color: #276749;
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.example-solution {
+    font-family: 'Courier New', monospace;
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 17px;
+    line-height: 2;
+    color: #2d3748;
+    border: 1px solid #e2e8f0;
+}
+
+.example-solution .step {
+    margin: 10px 0;
+}
+
+.example-solution .ans {
+    color: #e53e3e;
+    font-weight: bold;
+    font-size: 20px;
+    background: #fed7d7;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.example-solution .action-note {
+    color: #dd6b20;
+    font-size: 14px;
+    font-style: italic;
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 2px;
+}
+
+.example-solution .component-box {
+    display: inline-block;
+    border-bottom: 2px dashed #3182ce;
+    padding-bottom: 2px;
+}
+
+/* --- ТРЕНАЖЁР --- */
+.trainer-section {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.6s;
+    border-top: 6px solid #f6e05e;
+}
+
+.trainer-section h2 {
+    color: #1a202c;
+    text-align: center;
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.trainer-progress {
+    text-align: center;
+    color: #4a5568;
+    margin-bottom: 25px;
+    font-weight: bold;
+    font-size: 18px;
+    background: #edf2f7;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.trainer-question {
+    text-align: center;
+    font-size: 36px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #1a202c;
+    margin: 30px 0;
+    padding: 30px;
+    background: #fffaf0;
+    border-radius: 20px;
+    border: 4px dashed #f6e05e;
+    box-shadow: 0 10px 20px rgba(246, 224, 94, 0.2);
+}
+
+.trainer-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.trainer-input {
+    padding: 15px 20px;
+    font-size: 24px;
+    border: 3px solid #cbd5e0;
+    border-radius: 15px;
+    width: 140px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.trainer-input:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 15px rgba(49, 130, 206, 0.3);
+}
+
+.trainer-btn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #38a169, #2f855a);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 15px rgba(56, 161, 105, 0.4);
+}
+
+.trainer-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(56, 161, 105, 0.6);
+}
+
+.trainer-feedback {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 40px;
+    margin-bottom: 15px;
+}
+
+.feedback-correct {
+    color: #38a169;
+}
+
+.feedback-wrong {
+    color: #e53e3e;
+}
+
+.trainer-solution {
+    margin-top: 20px;
+    background: #f0fff4;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #38a169;
+    display: none;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.trainer-solution.show {
+    display: block;
+    animation: slideUp 0.4s;
+}
+
+/* --- ФИНАЛЬНЫЙ ЭКРАН --- */
+.final-screen {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: 0 20px 50px rgba(56, 161, 105, 0.3);
+    animation: popIn 0.6s;
+    margin-top: 30px;
+    border: 4px solid #38a169;
+}
+
+.fixik-face {
+    font-size: 100px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+.final-screen h2 {
+    color: #276749;
+    font-size: 32px;
+}
+
+.final-screen p {
+    color: #4a5568;
+    font-size: 18px;
+    max-width: 500px;
+    margin: 15px auto;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Обертка для правильного подчеркивания компонентов */
+.underline-box {
+  display: inline-block !important; /* Жестко делаем строчно-блочным */
+  border-bottom: 3px solid #e53e3e; /* Красная линия */
+  padding-bottom: 2px;
+  line-height: 1.1;
+  margin-right: 4px; /* Отступ справа, чтобы линии не слипались */
+}
+
+/* Стиль для цифр порядка действий (над знаками) */
+.action-num {
+  color: #e53e3e;
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  top: -0.8em; /* Поднимаем цифру над строкой */
+  margin-right: -2px;
+}
+
+/* Обязательно добавляем отступы для самого текста решения */
+.example-solution .step {
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+/* Чтобы текст компонентов не слипался с равно */
+.example-solution .step span {
+  margin: 0 2px;
+}
+
+/* --- ЦВЕТНЫЕ КОМПОНЕНТЫ ПОСЛЕДНЕГО ДЕЙСТВИЯ --- */
+/* Базовый класс */
+.comp {
+  display: inline-block;
+  padding-bottom: 2px;
+  line-height: 1.2;
+  margin: 0 2px;
+}
+
+/* Цвета для разных компонентов */
+.comp-1 { border-bottom: 3px solid #e53e3e; } /* Красный */
+.comp-2 { border-bottom: 3px solid #3182ce; } /* Синий */
+.comp-3 { border-bottom: 3px solid #38a169; } /* Зеленый */
+.comp-4 { border-bottom: 3px solid #dd6b20; } /* Оранжевый */
+.comp-5 { border-bottom: 3px solid #805ad5; } /* Фиолетовый */
+
+/* Опционально: легкий фон для лучшего выделения */
+.comp-bg-1 { background: rgba(229, 62, 62, 0.1); border-radius: 4px; padding: 0 4px; }
+.comp-bg-2 { background: rgba(49, 130, 206, 0.1); border-radius: 4px; padding: 0 4px; }
+.comp-bg-3 { background: rgba(56, 161, 105, 0.1); border-radius: 4px; padding: 0 4px; }
+.comp-bg-4 { background: rgba(221, 107, 32, 0.1); border-radius: 4px; padding: 0 4px; }
+
+/* Подсказки к компонентам */
+.comp-label {
+  font-size: 13px;
+  color: #718096;
+  margin-top: 5px;
+  display: block;
+}
+
+/* --- ИСПРАВЛЕНИЕ ДЛЯ РЕШЕНИЙ В ТРЕНАЖЁРЕ --- */
+.trainer-solution {
+  color: #1a202c !important; /* Принудительно темный текст */
+  background: #f0fff4 !important; /* Светло-зеленый фон */
+  border-left: 4px solid #38a169 !important;
+  padding: 20px !important;
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+}
+
+.trainer-solution .step {
+  color: #1a202c !important; /* Темный цвет для всех шагов */
+  margin-bottom: 10px;
+}
+
+.trainer-solution .comp {
+  color: #2d3748 !important; /* Темный цвет для выделенных компонентов */
+  font-weight: bold;
+}
+
+.trainer-solution .ans,
+.trainer-solution b {
+  color: #e53e3e !important; /* Красный для ответа */
+  background: #fed7d7;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* --- ИСПРАВЛЕНИЕ ДЛЯ РЕШЕНИЙ В ТРЕНАЖЁРЕ --- */
+.trainer-solution {
+  color: #1a202c !important;
+  background: #f0fff4 !important;
+  border-left: 4px solid #38a169 !important;
+  padding: 20px !important;
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+}
+.trainer-solution .step {
+  color: #1a202c !important;
+  margin-bottom: 10px;
+}
+.trainer-solution .comp {
+  color: #2d3748 !important;
+  font-weight: bold;
+}
+.trainer-solution .ans,
+.trainer-solution b {
+  color: #e53e3e !important;
+  background: #fed7d7;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Стили для кнопок "Назад" */
+.back-to-steps-btn {
+  background: #edf2f7;
+  color: #4a5568;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+.back-to-steps-btn:hover { background: #e2e8f0; transform: translateX(-3px); }

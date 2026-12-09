@@ -1,0 +1,132 @@
+/* --- ОСНОВНОЙ КОНТЕЙНЕР --- */
+.container { max-width: 950px; margin: 0 auto; padding: 20px; }
+
+/* --- НАВИГАЦИЯ ПО ЗАДАЧАМ --- */
+.nav-tasks {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; margin-top: 20px;
+}
+.nav-btn {
+  padding: 10px 18px; background: white; border: 2px solid var(--border);
+  border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;
+  color: var(--text-dark); transition: all 0.2s;
+}
+.nav-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.nav-btn.active { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+
+/* --- КАРТОЧКА ЗАДАЧИ --- */
+.task-container { display: none; animation: fadeIn 0.4s ease-in-out; }
+.task-container.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.task-header {
+  background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid var(--accent-blue);
+}
+.task-header h2 { margin: 0 0 10px; color: var(--accent-blue); font-size: 20px; }
+.task-text { font-size: 16px; background: #ebf8ff; padding: 15px; border-radius: 8px; }
+
+/* --- ИНДИКАТОР ШАГОВ --- */
+.steps-indicator {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  margin: 20px 0; flex-wrap: wrap;
+}
+.ind-step {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #e2e8f0; color: #a0aec0;
+  display: flex; justify-content: center; align-items: center;
+  font-weight: bold; font-size: 15px; transition: all 0.3s;
+}
+.ind-step.active { background: var(--accent-blue); color: white; transform: scale(1.1); }
+.ind-step.done { background: var(--green); color: white; }
+
+/* --- КНОПКИ УПРАВЛЕНИЯ --- */
+.controls { text-align: center; margin-bottom: 20px; display: flex; gap: 10px; justify-content: center; }
+.next-btn {
+  padding: 12px 30px; font-size: 16px; font-weight: bold; color: white;
+  background: linear-gradient(135deg, var(--green), #2f855a);
+  border: none; border-radius: 30px; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(56, 161, 105, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(56, 161, 105, 0.4); }
+.next-btn:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; box-shadow: none; }
+.reset-btn {
+  padding: 12px 20px; font-size: 14px; font-weight: bold; color: #666;
+  background: #edf2f7; border: none; border-radius: 30px; cursor: pointer;
+  transition: background 0.2s;
+}
+.reset-btn:hover { background: #e2e8f0; }
+
+/* --- ТАБЛИЦА --- */
+.table-wrapper {
+  overflow-x: auto; margin-bottom: 25px; background: white;
+  border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { background: var(--accent-blue); color: white; padding: 12px; text-align: center; font-weight: 600; }
+td { border: 1px solid var(--border); padding: 12px; text-align: center; transition: background 0.3s; vertical-align: middle; position: relative; }
+
+.cell-content {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  display: inline-block;
+}
+.cell-content.visible { opacity: 1; }
+
+td:not(.revealed) { background-color: #edf2f7; }
+
+.dependency { color: var(--red); font-weight: bold; }
+
+/* --- БЛОК РЕШЕНИЯ --- */
+.solution-area { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.step-block { margin-bottom: 15px; padding: 15px; border-left: 4px solid var(--accent-purple); background: #faf5ff; border-radius: 0 8px 8px 0; display: none; }
+.step-block.visible { display: block; animation: slideIn 0.4s ease-out; }
+@keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.step-block h4 { margin: 0 0 10px 0; color: var(--accent-purple); font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.step-block h4 .step-num { background: var(--accent-purple); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+.math-box { font-family: 'Courier New', Courier, monospace; font-size: 16px; line-height: 2; }
+.math-eq { margin: 10px 0; position: relative; padding-left: 10px; }
+
+.part-left { background-color: rgba(66, 153, 225, 0.2); border-radius: 4px; padding: 2px 4px; border: 1px dashed #3182ce; }
+.part-right { background-color: rgba(237, 137, 54, 0.2); border-radius: 4px; padding: 2px 4px; border: 1px dashed #dd6b20; }
+.underline-last { border-bottom: 2px solid #e53e3e; padding-bottom: 2px; }
+.underline-comp { border-bottom: 2px dashed #38a169; padding-bottom: 2px; }
+
+.helper-box {
+  display: inline-block; background: #edf2f7; padding: 8px 15px; border-radius: 8px;
+  margin: 10px 0; font-family: 'Courier New', Courier, monospace;
+  font-weight: bold; border: 2px solid var(--border);
+}
+.helper-box .arrow { color: var(--accent-blue); margin: 0 10px; font-size: 20px; }
+
+.step-action { color: var(--green); font-weight: bold; font-style: italic; font-size: 14px; margin-bottom: 5px; }
+.final-answer { background: #f0fff4; border: 2px solid var(--green); color: #22543d; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; font-size: 18px; margin-top: 15px; }
+
+.reveal-line { opacity: 0; transform: translateY(10px); animation: slideUp 0.5s forwards; }
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+.factor-out { color: #dd6b20; font-weight: bold; }
+
+/* --- ПЛАВАЮЩАЯ КАРТОЧКА --- */
+.floating-card {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: white; border: 2px solid var(--accent-purple); border-radius: 12px;
+  padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 1000; max-width: 600px; width: 90%;
+  display: none; animation: slideUpCard 0.3s ease-out;
+}
+@keyframes slideUpCard { from { transform: translate(-50%, 20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+.floating-card.active { display: block; }
+
+.floating-card .step-block { display: block; margin: 0; border-left: none; background: transparent; padding: 0; }
+
+.floating-controls { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; }
+.floating-controls button {
+  padding: 8px 16px; border: none; border-radius: 6px; font-weight: bold;
+  cursor: pointer; transition: background 0.2s;
+}
+.floating-controls .btn-dismiss { background: #e2e8f0; color: #4a5568; }
+.floating-controls .btn-dismiss:hover { background: #cbd5e0; }
+.floating-controls .btn-next { background: var(--accent-blue); color: white; }
+.floating-controls .btn-next:hover { background: #2b6cb0; }
