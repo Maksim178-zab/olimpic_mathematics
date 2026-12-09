@@ -1,3 +1,8 @@
+Понял! Вот полный, финальный код файла `js/guide.js`. Я объединил в нём все последние изменения: подробные решения с цветными компонентами, исправленный тренажёр (с уравнением `x · 3 = 216`) и **мощную систему сохранения прогресса** через URL (хэш) и `localStorage`, чтобы всё работало и на телефонах.
+
+Просто скопируйте этот код целиком и замените им содержимое вашего файла `js/guide.js`.
+
+```javascript
 // ===== ДАННЫЕ ШАГОВ =====
 const steps = [
   {
@@ -255,9 +260,9 @@ const trainerTasks = [
 let currentStep = 0;
 let currentTrainer = 0;
 let currentView = 'steps'; // 'steps', 'examples', 'trainer', 'final'
-let solvedTrainerTasks = []; // Массив решённых заданий (индексы)
+let solvedTrainerTasks = []; // Массив индексов решённых заданий
 
-// Функция сохранения прогресса
+// Функция сохранения прогресса в localStorage И в URL
 function saveProgress() {
   const progress = {
     view: currentView,
@@ -265,24 +270,68 @@ function saveProgress() {
     trainer: currentTrainer,
     solved: solvedTrainerTasks
   };
-  localStorage.setItem('fixik_quest_progress', JSON.stringify(progress));
-}
-
-// Функция загрузки прогресса
-function loadProgress() {
-  const saved = localStorage.getItem('fixik_quest_progress');
-  if (!saved) return false;
   
   try {
-    const progress = JSON.parse(saved);
-    currentView = progress.view || 'steps';
-    currentStep = progress.step || 0;
-    currentTrainer = progress.trainer || 0;
-    solvedTrainerTasks = progress.solved || [];
-    return true;
-  } catch (e) {
-    return false;
+    localStorage.setItem('fixik_quest_progress', JSON.stringify(progress));
+  } catch(e) {
+    console.warn("localStorage недоступен");
   }
+  
+  let hash = '';
+  if (currentView === 'steps') {
+    hash = `#step-${currentStep + 1}`;
+  } else if (currentView === 'examples') {
+    hash = `#examples`;
+  } else if (currentView === 'trainer') {
+    hash = `#trainer-${currentTrainer + 1}`;
+  } else if (currentView === 'final') {
+    hash = `#final`;
+  }
+  
+  if (window.location.hash !== hash) {
+    history.replaceState(null, null, hash);
+  }
+}
+
+// Функция загрузки прогресса (сначала URL, потом localStorage)
+function loadProgress() {
+  const hash = window.location.hash;
+  
+  if (hash) {
+    if (hash === '#examples') {
+      currentView = 'examples';
+      return true;
+    } else if (hash === '#final') {
+      currentView = 'final';
+      return true;
+    } else if (hash.startsWith('#trainer-')) {
+      currentView = 'trainer';
+      currentTrainer = parseInt(hash.replace('#trainer-', '')) - 1;
+      if (isNaN(currentTrainer) || currentTrainer < 0) currentTrainer = 0;
+      return true;
+    } else if (hash.startsWith('#step-')) {
+      currentView = 'steps';
+      currentStep = parseInt(hash.replace('#step-', '')) - 1;
+      if (isNaN(currentStep) || currentStep < 0) currentStep = 0;
+      return true;
+    }
+  }
+  
+  try {
+    const saved = localStorage.getItem('fixik_quest_progress');
+    if (saved) {
+      const progress = JSON.parse(saved);
+      currentView = progress.view || 'steps';
+      currentStep = progress.step || 0;
+      currentTrainer = progress.trainer || 0;
+      solvedTrainerTasks = progress.solved || [];
+      return true;
+    }
+  } catch(e) {
+    console.warn("localStorage недоступен");
+  }
+  
+  return false;
 }
 
 function initMap() {
@@ -440,7 +489,6 @@ function renderTrainerTask() {
   if (!isSolved) {
     document.getElementById('trainerInput').focus();
   } else {
-    // Если решено, показываем кнопку "Следующее"
     let nextBtnHtml = '';
     if (currentTrainer < trainerTasks.length - 1) {
       nextBtnHtml = `<div style="text-align:center; margin-top:20px;">
@@ -467,7 +515,6 @@ function checkAnswer() {
   }
 
   if (userAnswer === task.answer) {
-    // Сохраняем решённое задание
     if (!solvedTrainerTasks.includes(currentTrainer)) {
       solvedTrainerTasks.push(currentTrainer);
       saveProgress();
@@ -527,21 +574,18 @@ function showFinalScreen() {
   document.getElementById('finalScreen').scrollIntoView({ behavior: 'smooth' });
 }
 
-// Восстановление состояния при загрузке
 function restoreState() {
   const hasSaved = loadProgress();
+  
   if (!hasSaved) {
-    // Если нет сохранения — начинаем с начала
     renderStep(0);
     initMap();
     return;
   }
 
-  // Восстанавливаем в зависимости от того, где были
   if (currentView === 'steps') {
     renderStep(currentStep);
   } else if (currentView === 'examples') {
-    // Инициализируем карту (она скрыта, но на случай если понадобится)
     initMap();
     showExamples();
   } else if (currentView === 'trainer') {
@@ -555,7 +599,12 @@ function restoreState() {
   }
 }
 
-// Запуск
 document.addEventListener('DOMContentLoaded', () => {
   restoreState();
+  
+  window.addEventListener('hashchange', () => {
+    loadProgress();
+    restoreState();
+  });
 });
+```
