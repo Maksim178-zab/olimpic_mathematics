@@ -158,67 +158,67 @@ const examples = [
   }
 ];
 
-// ===== ДАННЫЕ ТРЕНАЖЁРА =====
+// ===== ДАННЫЕ ТРЕНАЖЁРА (ИСПРАВЛЕНО) =====
 const trainerTasks = [
-  {
-    equation: "x - 485 = 485",
-    answer: 970,
+  { 
+    equation: "x - 485 = 485", 
+    answer: 970, 
     solution: `
       <div class="step"><span class="comp comp-1">x</span> - <span class="comp comp-2">485</span> = <span class="comp comp-3">485</span></div>
       <div class="step">x = 485 + 485 = <b>970</b></div>
     `
   },
-  {
-    equation: "x · 3 = 218",
-    answer: 654,
+  { 
+    equation: "x · 3 = 216", // ИСПРАВЛЕНО (было 218)
+    answer: 72,              // ИСПРАВЛЕНО
     solution: `
-      <div class="step"><span class="comp comp-1">x</span> · <span class="comp comp-2">3</span> = <span class="comp comp-3">218</span></div>
-      <div class="step">x = 218 · 3 = <b>654</b></div>
+      <div class="step"><span class="comp comp-1">x</span> · <span class="comp comp-2">3</span> = <span class="comp comp-3">216</span></div>
+      <div class="step">x = 216 : 3 = <b>72</b></div>
     `
   },
-  {
-    equation: "x + 268 = 268",
-    answer: 0,
+  { 
+    equation: "x + 268 = 268", 
+    answer: 0, 
     solution: `
       <div class="step"><span class="comp comp-1">x</span> + <span class="comp comp-2">268</span> = <span class="comp comp-3">268</span></div>
       <div class="step">x = 268 - 268 = <b>0</b></div>
     `
   },
-  {
-    equation: "634 - x = 267",
-    answer: 367,
+  { 
+    equation: "634 - x = 267", 
+    answer: 367, 
     solution: `
       <div class="step"><span class="comp comp-1">634</span> - <span class="comp comp-2">x</span> = <span class="comp comp-3">267</span></div>
       <div class="step">x = 634 - 267 = <b>367</b></div>
     `
   },
-  {
-    equation: "784 : x = 7",
-    answer: 112,
+  { 
+    equation: "784 : x = 7", 
+    answer: 112, 
     solution: `
       <div class="step"><span class="comp comp-1">784</span> : <span class="comp comp-2">x</span> = <span class="comp comp-3">7</span></div>
       <div class="step">x = 784 : 7 = <b>112</b></div>
     `
   },
-  {
-    equation: "961 : x = 31",
-    answer: 31,
+  { 
+    equation: "961 : x = 31", 
+    answer: 31, 
     solution: `
       <div class="step"><span class="comp comp-1">961</span> : <span class="comp comp-2">x</span> = <span class="comp comp-3">31</span></div>
       <div class="step">x = 961 : 31 = <b>31</b></div>
     `
   },
-  {
-    equation: "13 · x = 169",
-    answer: 13,
+  { 
+    equation: "13 · x = 169", 
+    answer: 13, 
     solution: `
       <div class="step"><span class="comp comp-1">13</span> · <span class="comp comp-2">x</span> = <span class="comp comp-3">169</span></div>
       <div class="step">x = 169 : 13 = <b>13</b></div>
     `
   },
-  {
-    equation: "327 + (x - 148) = 600",
-    answer: 421,
+  { 
+    equation: "327 + (x - 148) = 600", 
+    answer: 421, 
     solution: `
       <div class="step"><span class="comp comp-1">327</span> + <span class="comp comp-2">(x - 148)</span> = <span class="comp comp-3">600</span></div>
       <div class="step">x - 148 = 600 - 327</div>
@@ -227,9 +227,9 @@ const trainerTasks = [
       <div class="step">x = 273 + 148 = <b>421</b></div>
     `
   },
-  {
-    equation: "14 526 - (8479 - x) = 8479",
-    answer: 2432,
+  { 
+    equation: "14 526 - (8479 - x) = 8479", 
+    answer: 2432, 
     solution: `
       <div class="step"><span class="comp comp-1">14526</span> - <span class="comp comp-2">(8479 - x)</span> = <span class="comp comp-3">8479</span></div>
       <div class="step">8479 - x = 14526 - 8479</div>
@@ -238,9 +238,9 @@ const trainerTasks = [
       <div class="step">x = 8479 - 6047 = <b>2432</b></div>
     `
   },
-  {
-    equation: "26 · (x · 4) = 10 920",
-    answer: 105,
+  { 
+    equation: "26 · (x · 4) = 10 920", 
+    answer: 105, 
     solution: `
       <div class="step"><span class="comp comp-1">26</span> · <span class="comp comp-2">(x · 4)</span> = <span class="comp comp-3">10920</span></div>
       <div class="step">x · 4 = 10920 : 26</div>
