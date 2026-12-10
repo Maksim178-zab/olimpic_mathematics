@@ -1,8 +1,3 @@
-Понял! Вот полный, финальный код файла `js/guide.js`. Я объединил в нём все последние изменения: подробные решения с цветными компонентами, исправленный тренажёр (с уравнением `x · 3 = 216`) и **мощную систему сохранения прогресса** через URL (хэш) и `localStorage`, чтобы всё работало и на телефонах.
-
-Просто скопируйте этот код целиком и замените им содержимое вашего файла `js/guide.js`.
-
-```javascript
 // ===== ДАННЫЕ ШАГОВ =====
 const steps = [
   {
@@ -259,10 +254,9 @@ const trainerTasks = [
 // ===== ЛОГИКА И СОХРАНЕНИЕ =====
 let currentStep = 0;
 let currentTrainer = 0;
-let currentView = 'steps'; // 'steps', 'examples', 'trainer', 'final'
-let solvedTrainerTasks = []; // Массив индексов решённых заданий
+let currentView = 'steps';
+let solvedTrainerTasks = [];
 
-// Функция сохранения прогресса в localStorage И в URL
 function saveProgress() {
   const progress = {
     view: currentView,
@@ -273,38 +267,26 @@ function saveProgress() {
   
   try {
     localStorage.setItem('fixik_quest_progress', JSON.stringify(progress));
-  } catch(e) {
-    console.warn("localStorage недоступен");
-  }
+  } catch(e) {}
   
   let hash = '';
-  if (currentView === 'steps') {
-    hash = `#step-${currentStep + 1}`;
-  } else if (currentView === 'examples') {
-    hash = `#examples`;
-  } else if (currentView === 'trainer') {
-    hash = `#trainer-${currentTrainer + 1}`;
-  } else if (currentView === 'final') {
-    hash = `#final`;
-  }
+  if (currentView === 'steps') hash = `#step-${currentStep + 1}`;
+  else if (currentView === 'examples') hash = `#examples`;
+  else if (currentView === 'trainer') hash = `#trainer-${currentTrainer + 1}`;
+  else if (currentView === 'final') hash = `#final`;
   
   if (window.location.hash !== hash) {
     history.replaceState(null, null, hash);
   }
 }
 
-// Функция загрузки прогресса (сначала URL, потом localStorage)
 function loadProgress() {
   const hash = window.location.hash;
   
   if (hash) {
-    if (hash === '#examples') {
-      currentView = 'examples';
-      return true;
-    } else if (hash === '#final') {
-      currentView = 'final';
-      return true;
-    } else if (hash.startsWith('#trainer-')) {
+    if (hash === '#examples') { currentView = 'examples'; return true; }
+    else if (hash === '#final') { currentView = 'final'; return true; }
+    else if (hash.startsWith('#trainer-')) {
       currentView = 'trainer';
       currentTrainer = parseInt(hash.replace('#trainer-', '')) - 1;
       if (isNaN(currentTrainer) || currentTrainer < 0) currentTrainer = 0;
@@ -327,9 +309,7 @@ function loadProgress() {
       solvedTrainerTasks = progress.solved || [];
       return true;
     }
-  } catch(e) {
-    console.warn("localStorage недоступен");
-  }
+  } catch(e) {}
   
   return false;
 }
@@ -389,17 +369,12 @@ function renderStep(index) {
 }
 
 function nextStep() {
-  if (currentStep < steps.length - 1) {
-    renderStep(currentStep + 1);
-  } else {
-    showExamples();
-  }
+  if (currentStep < steps.length - 1) renderStep(currentStep + 1);
+  else showExamples();
 }
 
 function prevStep() {
-  if (currentStep > 0) {
-    renderStep(currentStep - 1);
-  }
+  if (currentStep > 0) renderStep(currentStep - 1);
 }
 
 function showExamples() {
@@ -574,10 +549,12 @@ function showFinalScreen() {
   document.getElementById('finalScreen').scrollIntoView({ behavior: 'smooth' });
 }
 
+// ИСПРАВЛЕННАЯ ФУНКЦИЯ ВОССТАНОВЛЕНИЯ
 function restoreState() {
   const hasSaved = loadProgress();
   
-  if (!hasSaved) {
+  // Если нет сохранений ИЛИ карточка пуста, принудительно рендерим шаг
+  if (!hasSaved || (currentView === 'steps' && document.getElementById('stationContainer').innerHTML.trim() === '')) {
     renderStep(0);
     initMap();
     return;
@@ -607,4 +584,3 @@ document.addEventListener('DOMContentLoaded', () => {
     restoreState();
   });
 });
-```
